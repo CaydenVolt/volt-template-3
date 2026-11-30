@@ -8,12 +8,16 @@
  *    FAQPage.
  */
 import site, { siteUrl } from '../config/site.config.ts';
-import type { ServiceItem } from '../config/schema.ts';
+import type { ServiceItem, FaqItem } from '../config/schema.ts';
 
 export interface Props {
   service?: ServiceItem;
+  /** Breadcrumb trail for interior pages. Last item is the current page. */
+  breadcrumb?: { name: string; item: string }[];
+  /** FAQs to emit as a FAQPage (e.g. pricing, service-area pages). */
+  faqs?: readonly FaqItem[];
 }
-const { service } = Astro.props;
+const { service, breadcrumb, faqs } = Astro.props;
 
 const { company, contact, reviews, faq, seo, social } = site;
 const abs = (p: string) => new URL(p, siteUrl + '/').href;
@@ -92,15 +96,41 @@ if (service) {
     })),
   });
 } else {
-  graphs.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
-  });
+  if (breadcrumb && breadcrumb.length) {
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumb.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: c.item,
+      })),
+    });
+  }
+  if (faqs && faqs.length) {
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
+  // Home page (no breadcrumb, no explicit faqs): emit the home FAQ.
+  if (!breadcrumb && !faqs) {
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
 }
 ---
 

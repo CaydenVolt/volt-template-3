@@ -1,4 +1,9 @@
 ---
+/**
+ * Home page. A rich overview of the business whose sections each link out to a
+ * dedicated page (services, gallery, reviews, service areas, about, contact).
+ * The hero carries the lead form, so the Contact section hides its own copy.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Schema from '../components/Schema.astro';
 import Hero from '../components/Hero.astro';
@@ -12,19 +17,55 @@ import Reviews from '../components/Reviews.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout pageKey="home">
   <Schema slot="head" />
   <Hero />
   <TrustStrip />
+
   <About />
+  <div class="bg-brand-bg">
+    <div class="container-x pb-14">
+      <a href="/about/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:underline">
+        More about Behold No Mold
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+
   <Services />
+  <div class="bg-brand-bg-alt">
+    <div class="container-x pb-14 text-center">
+      <a href="/services/" class="btn btn-outline">View all services</a>
+    </div>
+  </div>
+
   <WhyChoose />
   <Process />
+
   <Gallery />
+  <div class="bg-brand-bg-alt">
+    <div class="container-x pb-14 text-center">
+      <a href="/gallery/" class="btn btn-outline">View the full gallery</a>
+    </div>
+  </div>
+
   <Reviews />
+  <div class="bg-brand-bg">
+    <div class="container-x pb-14 text-center">
+      <a href="/reviews/" class="btn btn-outline">Read all reviews</a>
+    </div>
+  </div>
+
   <ServiceArea />
+  <div class="bg-brand-bg-alt">
+    <div class="container-x pb-14 text-center">
+      <a href="/service-areas/" class="btn btn-outline">See all service areas</a>
+    </div>
+  </div>
+
   <FAQ />
   <Contact showLeadForm={false} />
 </BaseLayout>

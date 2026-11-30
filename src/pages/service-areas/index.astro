@@ -1,0 +1,76 @@
+---
+/**
+ * /service-areas/ -- Service-area hub. Links to a dedicated page for every town
+ * we cover, shows the service-area map, then the Contact CTA.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Schema from '../../components/Schema.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import site, { siteUrl } from '../../config/site.config.ts';
+
+const areas = site.areaPages;
+const towns = areas?.items ?? [];
+---
+
+<BaseLayout pageKey="service-areas">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Service Areas', item: `${siteUrl}/service-areas/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow={areas?.eyebrow ?? 'Service areas'}
+    icon="map-pin"
+    title="Mold Removal Across Cape Cod & the South Shore"
+    subtitle={areas?.subheading}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas', href: '/service-areas/' },
+    ]}
+  />
+
+  <section class="section-y bg-brand-bg">
+    <div class="container-x">
+      {areas?.intro && <p class="lead max-w-3xl">{areas.intro}</p>}
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          towns.map((town) => (
+            <a
+              href={`/service-areas/${town.slug}/`}
+              class="surface-card group flex items-start gap-4 p-5 transition-colors hover:border-brand-accent/50"
+            >
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center bg-brand-accent/12 text-brand-accent">
+                <Icon name="map-pin" size={20} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center justify-between gap-2">
+                  <span class="display text-xl text-brand-text">{town.name}</span>
+                  <Icon
+                    name="arrow-right"
+                    size={18}
+                    class="shrink-0 text-brand-text/50 transition-colors group-hover:text-brand-accent"
+                  />
+                </span>
+                {town.localNote && (
+                  <span class="mt-1.5 block text-sm leading-relaxed text-brand-muted">
+                    {town.localNote}
+                  </span>
+                )}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ServiceArea />
+  <Contact />
+</BaseLayout>

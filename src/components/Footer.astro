@@ -39,6 +39,9 @@ const socialIcon = (p: string) => (p === 'google' ? 'google' : p === 'instagram'
       <div>
         <h3 class="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-brand-muted">Explore</h3>
         <ul class="mt-4 space-y-2.5">
+          <li>
+            <a href="/" class="text-sm text-brand-text/85 hover:text-brand-accent">Home</a>
+          </li>
           {
             nav.map((link) => (
               <li>
@@ -48,6 +51,12 @@ const socialIcon = (p: string) => (p === 'google' ? 'google' : p === 'instagram'
               </li>
             ))
           }
+          <li>
+            <a href="/pricing/" class="text-sm text-brand-text/85 hover:text-brand-accent">Pricing</a>
+          </li>
+          <li>
+            <a href="/resources/" class="text-sm text-brand-text/85 hover:text-brand-accent">Resources</a>
+          </li>
         </ul>
       </div>
 

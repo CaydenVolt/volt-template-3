@@ -1,0 +1,162 @@
+---
+/**
+ * /service-areas/<town>/ -- One local SEO page per town, generated from
+ * `areaPages.items`. Each has a distinct, town-specific intro (H1 "Mold Removal
+ * in <Town>, MA"), the services we offer there, nearby-town cross-links, social
+ * proof, and the Contact CTA.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Schema from '../../components/Schema.astro';
+import PageHero from '../../components/PageHero.astro';
+import WhyChoose from '../../components/WhyChoose.astro';
+import Reviews from '../../components/Reviews.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import site, { siteUrl } from '../../config/site.config.ts';
+import type { AreaPage } from '../../config/schema.ts';
+
+export function getStaticPaths() {
+  const towns = site.areaPages?.items ?? [];
+  return towns.map((town) => ({ params: { town: town.slug }, props: { town } }));
+}
+
+interface Props {
+  town: AreaPage;
+}
+const { town } = Astro.props as Props;
+const { services, offer } = site;
+const allTowns = site.areaPages?.items ?? [];
+const nearbyLinks = (town.nearby ?? [])
+  .map((name) => allTowns.find((t) => t.name === name))
+  .filter((t): t is AreaPage => Boolean(t));
+---
+
+<BaseLayout title={town.metaTitle} description={town.metaDescription}>
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Service Areas', item: `${siteUrl}/service-areas/` },
+      { name: town.name, item: `${siteUrl}/service-areas/${town.slug}/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow={`Mold removal in ${town.name}`}
+    icon="map-pin"
+    title={town.h1}
+    subtitle={`Fast, local mold removal and remediation in ${town.name} and the surrounding area, from a family-run team based right here on the Cape.`}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas', href: '/service-areas/' },
+      { label: town.name, href: `/service-areas/${town.slug}/` },
+    ]}
+  />
+
+  <!-- Local intro -->
+  <section class="section-y bg-brand-bg">
+    <div class="container-x">
+      <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div class="reveal max-w-2xl space-y-5">
+          {town.intro.map((p) => <p class="lead text-brand-text/90">{p}</p>)}
+
+          <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+            <a href="/contact/" class="btn btn-accent">Request a Free Assessment</a>
+            <a href={`tel:${site.contact.phonePrimary.href}`} class="btn btn-outline" data-call-link>
+              <Icon name="phone" size={16} />
+              Call {site.contact.phonePrimary.display}
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          {
+            town.localNote && (
+              <div class="surface-card p-6">
+                <span class="flex h-11 w-11 items-center justify-center bg-brand-accent/12 text-brand-accent">
+                  <Icon name="droplet" size={20} />
+                </span>
+                <h2 class="display mt-4 text-lg text-brand-text">Why mold shows up here</h2>
+                <p class="mt-2 text-sm leading-relaxed text-brand-muted">{town.localNote}</p>
+              </div>
+            )
+          }
+          {
+            offer.enabled && (
+              <div class="mt-4 flex items-start gap-3 border border-brand-accent/40 bg-brand-accent/10 p-4">
+                <Icon name="tag" size={22} class="mt-0.5 shrink-0 text-brand-accent" />
+                <div>
+                  <span class="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-accent">
+                    {offer.badge}
+                  </span>
+                  <p class="font-semibold text-brand-text">{offer.text}</p>
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services offered here -->
+  <section class="section-y bg-brand-bg-alt">
+    <div class="container-x">
+      <h2 class="heading-section text-brand-text">Mold services we offer in {town.name}</h2>
+      <p class="lead mt-4 max-w-2xl">
+        From a single attic to a whole-home problem, here is how we help homeowners in {town.name}.
+      </p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          services.items.map((s) => (
+            <a
+              href={`/services/${s.slug}/`}
+              class="surface-card group flex items-start gap-4 p-5 transition-colors hover:border-brand-accent/50"
+            >
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center bg-brand-accent/12 text-brand-accent">
+                <Icon name={s.icon} size={24} />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-semibold text-brand-text">{s.name}</span>
+                <span class="mt-1 block text-sm text-brand-muted">{s.shortDescription}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <WhyChoose />
+
+  <!-- Nearby towns -->
+  {
+    nearbyLinks.length > 0 && (
+      <section class="section-y bg-brand-bg-alt">
+        <div class="container-x">
+          <h2 class="heading-section text-brand-text">Nearby towns we serve</h2>
+          <div class="mt-8 flex flex-wrap gap-3">
+            {nearbyLinks.map((t) => (
+              <a
+                href={`/service-areas/${t.slug}/`}
+                class="flex items-center gap-2 border border-brand-text/15 px-4 py-2.5 text-sm font-semibold text-brand-text/90 transition-colors hover:border-brand-accent hover:text-brand-accent"
+              >
+                <Icon name="map-pin" size={15} class="text-brand-accent" />
+                {t.name}
+              </a>
+            ))}
+          </div>
+          <p class="mt-6">
+            <a href="/service-areas/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:underline">
+              See all service areas
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <Reviews />
+  <Contact />
+</BaseLayout>

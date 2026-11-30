@@ -1,0 +1,117 @@
+---
+/**
+ * /pricing/ -- How mold-removal pricing works: cost factors, what every quote
+ * includes, the new-customer offer, pricing FAQs, then the Contact CTA.
+ * No invented dollar figures; the free assessment produces the real number.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Schema from '../components/Schema.astro';
+import PageHero from '../components/PageHero.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import site, { siteUrl } from '../config/site.config.ts';
+
+const pricing = site.pricing;
+const { offer } = site;
+---
+
+<BaseLayout pageKey="pricing">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Pricing', item: `${siteUrl}/pricing/` },
+    ]}
+    faqs={pricing?.faqs}
+  />
+
+  <PageHero
+    eyebrow={pricing?.eyebrow ?? 'Pricing'}
+    icon="tag"
+    title="Mold Removal Pricing, Honest and Upfront"
+    subtitle={pricing?.subheading}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Pricing', href: '/pricing/' },
+    ]}
+  />
+
+  {
+    pricing && (
+      <Fragment>
+        <!-- Intro -->
+        <section class="section-y bg-brand-bg">
+          <div class="container-x">
+            <div class="max-w-3xl space-y-5">
+              {pricing.intro.map((p) => <p class="lead text-brand-text/90">{p}</p>)}
+            </div>
+          </div>
+        </section>
+
+        <!-- Cost factors -->
+        <section class="section-y bg-brand-bg-alt">
+          <div class="container-x">
+            <span class="eyebrow">What affects the cost</span>
+            <h2 class="heading-section mt-5 text-brand-text">WHAT GOES INTO THE PRICE.</h2>
+            <div class="mt-12 grid gap-px overflow-hidden border border-brand-text/10 bg-brand-text/10 sm:grid-cols-2 lg:grid-cols-3">
+              {pricing.factors.map((f) => (
+                <div class="bg-brand-bg p-7">
+                  <span class="flex h-12 w-12 items-center justify-center bg-brand-accent/12 text-brand-accent">
+                    <Icon name={f.icon} size={24} />
+                  </span>
+                  <h3 class="display mt-5 text-xl text-brand-text">{f.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-brand-muted">{f.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- What's included -->
+        <section class="section-y bg-brand-bg">
+          <div class="container-x">
+            <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+              <div>
+                <span class="eyebrow">What you get</span>
+                <h2 class="heading-section mt-5 text-brand-text">INCLUDED IN EVERY QUOTE.</h2>
+                {pricing.disclaimer && <p class="lead mt-5">{pricing.disclaimer}</p>}
+
+                {offer.enabled && (
+                  <div class="mt-7 flex items-start gap-3 border border-brand-accent/40 bg-brand-accent/10 p-4">
+                    <Icon name="tag" size={22} class="mt-0.5 shrink-0 text-brand-accent" />
+                    <div>
+                      <span class="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-accent">
+                        {offer.badge}
+                      </span>
+                      <p class="font-semibold text-brand-text">{offer.text}</p>
+                    </div>
+                  </div>
+                )}
+
+                <a href="/contact/" class="btn btn-accent mt-8">Request a Free Assessment</a>
+              </div>
+
+              <ul class="space-y-4">
+                {pricing.included.map((item) => (
+                  <li class="surface-card flex items-start gap-3 p-4">
+                    <Icon name="check-circle" size={20} class="mt-0.5 shrink-0 text-brand-accent" />
+                    <span class="text-brand-text/90">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <FAQAccordion
+          eyebrow="Pricing questions"
+          heading="Pricing, answered."
+          items={pricing.faqs}
+        />
+      </Fragment>
+    )
+  }
+
+  <Contact />
+</BaseLayout>

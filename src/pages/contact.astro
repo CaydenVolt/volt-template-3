@@ -1,0 +1,36 @@
+---
+/**
+ * /contact/ -- Dedicated contact page: interior hero, the Contact section
+ * (lead form + details), then the service-area map.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Schema from '../components/Schema.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import { siteUrl } from '../config/site.config.ts';
+---
+
+<BaseLayout pageKey="contact">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Contact', item: `${siteUrl}/contact/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Get in touch"
+    icon="phone"
+    title="Request Your Free Mold Assessment"
+    subtitle="Tell us about your mold issue and we will set up your free assessment and a clear, fair quote. Prefer to talk? Call us anytime, with same-day service for urgent situations."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+
+  <Contact />
+  <ServiceArea />
+</BaseLayout>

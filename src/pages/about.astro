@@ -1,0 +1,43 @@
+---
+/**
+ * /about/ -- Dedicated About page. Composes the shared section components
+ * (About, WhyChoose, Process, Reviews) under an interior hero, then the Contact
+ * CTA with the lead form.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Schema from '../components/Schema.astro';
+import PageHero from '../components/PageHero.astro';
+import About from '../components/About.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Process from '../components/Process.astro';
+import Reviews from '../components/Reviews.astro';
+import Contact from '../components/Contact.astro';
+import { siteUrl } from '../config/site.config.ts';
+---
+
+<BaseLayout pageKey="about">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'About', item: `${siteUrl}/about/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="About us"
+    icon="users"
+    title="Local, Family-Run Mold Remediation on Cape Cod"
+    subtitle="Behold No Mold is a local, family-run team serving Cape Cod and the South Shore. When you call, you deal with the owners directly."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about/' },
+    ]}
+  />
+
+  <About />
+  <WhyChoose />
+  <Process />
+  <Reviews />
+  <Contact />
+</BaseLayout>

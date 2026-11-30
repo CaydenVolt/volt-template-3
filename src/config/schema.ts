@@ -20,6 +20,8 @@ const hex = z
 
 const url = z.string().url();
 const nonEmpty = z.string().min(1);
+/** URL-safe lowercase-kebab slug, e.g. `attic-mold-removal`. */
+const kebab = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be lowercase-kebab-case');
 
 /** Icon ids understood by `src/components/Icon.astro`. Keep in sync with it. */
 export const IconName = z.enum([
@@ -331,6 +333,75 @@ const privacy = z.object({
   contactEmail: z.string().email(),
 });
 
+/* -- Local service-area pages (/service-areas/<slug>/) ---------------------- */
+// One indexable page per town, each with its own H1/meta and a distinct intro
+// so they read as genuinely local, not thin duplicates.
+const areaPage = z.object({
+  name: nonEmpty,
+  slug: kebab,
+  metaTitle: nonEmpty,
+  metaDescription: nonEmpty,
+  h1: nonEmpty,
+  /** Distinct, town-specific intro paragraphs. */
+  intro: z.array(nonEmpty).min(1),
+  /** Neighbouring towns, shown as cross-links. */
+  nearby: z.array(nonEmpty).optional(),
+  /** One local detail (older housing stock, coastal damp, etc.). */
+  localNote: z.string().optional(),
+});
+
+const areaPages = z
+  .object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    subheading: nonEmpty,
+    intro: z.string().optional(),
+    items: z.array(areaPage).min(1),
+  })
+  .optional();
+
+/* -- Resources / guides (/resources/<slug>/) -------------------------------- */
+const resourceSection = z.object({
+  heading: z.string().optional(),
+  paragraphs: z.array(nonEmpty).min(1),
+  bullets: z.array(nonEmpty).optional(),
+});
+
+const resourceArticle = z.object({
+  slug: kebab,
+  title: nonEmpty,
+  excerpt: nonEmpty,
+  metaTitle: nonEmpty,
+  metaDescription: nonEmpty,
+  updated: nonEmpty,
+  readMinutes: z.number().int().positive().optional(),
+  intro: nonEmpty,
+  sections: z.array(resourceSection).min(1),
+});
+
+const resources = z
+  .object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    subheading: nonEmpty,
+    items: z.array(resourceArticle).min(1),
+  })
+  .optional();
+
+/* -- Pricing (/pricing/) ---------------------------------------------------- */
+const pricing = z
+  .object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    subheading: nonEmpty,
+    intro: z.array(nonEmpty).min(1),
+    factors: z.array(z.object({ title: nonEmpty, description: nonEmpty, icon: IconName })).min(1),
+    included: z.array(nonEmpty).min(1),
+    faqs: z.array(faqItem).min(1),
+    disclaimer: z.string().optional(),
+  })
+  .optional();
+
 /* -- Root ------------------------------------------------------------------- */
 
 export const SiteConfigSchema = z.object({
@@ -361,9 +432,14 @@ export const SiteConfigSchema = z.object({
   analytics,
   seo,
   privacy,
+  areaPages,
+  resources,
+  pricing,
 });
 
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 export type FaqItem = z.infer<typeof faqItem>;
 export type IconNameType = z.infer<typeof IconName>;
 export type ServiceItem = z.infer<typeof serviceItem>;
+export type AreaPage = z.infer<typeof areaPage>;
+export type ResourceArticle = z.infer<typeof resourceArticle>;

@@ -1,0 +1,62 @@
+---
+/**
+ * /reviews/ -- Dedicated reviews page: interior hero, the reviews section, a
+ * "read more on Google" CTA, then the Contact CTA.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Schema from '../components/Schema.astro';
+import PageHero from '../components/PageHero.astro';
+import Reviews from '../components/Reviews.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import site, { siteUrl } from '../config/site.config.ts';
+
+const { reviews } = site;
+---
+
+<BaseLayout pageKey="reviews">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Reviews', item: `${siteUrl}/reviews/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Reviews"
+    icon="star"
+    title="Rated 5.0 from 57 Reviews on Google"
+    subtitle="The same things show up in review after review: fast, fair, thorough, and easy to talk to. Here is what Cape Cod and South Shore homeowners say."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Reviews', href: '/reviews/' },
+    ]}
+  />
+
+  <Reviews />
+
+  <section class="section-y bg-brand-bg-alt">
+    <div class="container-x">
+      <div class="surface-card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div>
+          <h2 class="display text-2xl text-brand-text sm:text-3xl">See all of our reviews on Google</h2>
+          <p class="mt-2 max-w-xl text-brand-muted">
+            Read every review, or leave your own after we have worked together. We are grateful for each one.
+          </p>
+        </div>
+        <a
+          href={reviews.googleReviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent shrink-0"
+        >
+          <Icon name="google" size={18} />
+          Read on Google
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Contact />
+</BaseLayout>

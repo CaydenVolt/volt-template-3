@@ -1,0 +1,139 @@
+---
+/**
+ * /resources/<slug>/ -- One guide per `resources.items` entry. Interior hero,
+ * article body (intro + sections), related guides, then the Contact CTA.
+ * Emits Article + BreadcrumbList JSON-LD.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Schema from '../../components/Schema.astro';
+import PageHero from '../../components/PageHero.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import site, { siteUrl } from '../../config/site.config.ts';
+import type { ResourceArticle } from '../../config/schema.ts';
+
+export function getStaticPaths() {
+  const items = site.resources?.items ?? [];
+  return items.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+interface Props {
+  article: ResourceArticle;
+}
+const { article } = Astro.props as Props;
+const related = (site.resources?.items ?? []).filter((a) => a.slug !== article.slug).slice(0, 3);
+const abs = (p: string) => new URL(p, siteUrl + '/').href;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.metaDescription,
+  image: abs(site.seo.ogImage),
+  mainEntityOfPage: `${siteUrl}/resources/${article.slug}/`,
+  author: { '@id': `${siteUrl}/#business` },
+  publisher: { '@id': `${siteUrl}/#business` },
+};
+---
+
+<BaseLayout title={article.metaTitle} description={article.metaDescription}>
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Resources', item: `${siteUrl}/resources/` },
+      { name: article.title, item: `${siteUrl}/resources/${article.slug}/` },
+    ]}
+  />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <PageHero
+    eyebrow="Resources"
+    icon="clipboard-check"
+    title={article.title}
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources', href: '/resources/' },
+      { label: article.title, href: `/resources/${article.slug}/` },
+    ]}
+  />
+
+  <article class="section-y bg-brand-bg">
+    <div class="container-x" style="max-width:46rem">
+      <div class="flex items-center gap-3 text-xs text-brand-muted">
+        <span>Updated {article.updated}</span>
+        {article.readMinutes && (
+          <Fragment>
+            <span aria-hidden="true">&middot;</span>
+            <span>{article.readMinutes} min read</span>
+          </Fragment>
+        )}
+      </div>
+
+      <p class="lead mt-6 text-brand-text/90">{article.intro}</p>
+
+      <div class="mt-10 space-y-10">
+        {
+          article.sections.map((sec) => (
+            <section>
+              {sec.heading && (
+                <h2 class="display text-2xl text-brand-text">{sec.heading}</h2>
+              )}
+              <div class="mt-4 space-y-4">
+                {sec.paragraphs.map((p) => (
+                  <p class="leading-relaxed text-brand-text/85">{p}</p>
+                ))}
+              </div>
+              {sec.bullets && (
+                <ul class="mt-5 space-y-2.5">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-3 text-brand-text/85">
+                      <Icon name="check" size={18} class="mt-1 shrink-0 text-brand-accent" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      <!-- Inline CTA -->
+      <div class="mt-12 surface-card flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="display text-xl text-brand-text">Think you have a mold problem?</h2>
+          <p class="mt-1.5 text-sm text-brand-muted">The assessment is free, with no pressure.</p>
+        </div>
+        <a href="/contact/" class="btn btn-accent shrink-0">Request a Free Assessment</a>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section-y bg-brand-bg-alt">
+        <div class="container-x">
+          <h2 class="heading-section text-brand-text">More guides</h2>
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((a) => (
+              <a
+                href={`/resources/${a.slug}/`}
+                class="surface-card group flex flex-col p-6 transition-colors hover:border-brand-accent/50"
+              >
+                <h3 class="display text-lg text-brand-text group-hover:text-brand-accent">{a.title}</h3>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">{a.excerpt}</p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent">
+                  Read guide
+                  <Icon name="arrow-right" size={16} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Contact />
+</BaseLayout>

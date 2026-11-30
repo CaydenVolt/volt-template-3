@@ -1,0 +1,35 @@
+---
+/**
+ * /gallery/ -- Dedicated work gallery, under an interior hero, then the Contact CTA.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Schema from '../components/Schema.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+import { siteUrl } from '../config/site.config.ts';
+---
+
+<BaseLayout pageKey="gallery">
+  <Schema
+    slot="head"
+    breadcrumb={[
+      { name: 'Home', item: `${siteUrl}/` },
+      { name: 'Gallery', item: `${siteUrl}/gallery/` },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Our work"
+    icon="home"
+    title="Mold Remediation, Before & After"
+    subtitle="Real jobs from attics, basements, and homes across Cape Cod and the South Shore."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Gallery', href: '/gallery/' },
+    ]}
+  />
+
+  <Gallery />
+  <Contact />
+</BaseLayout>
