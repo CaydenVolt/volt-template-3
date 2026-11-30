@@ -20,8 +20,9 @@ import { SiteConfigSchema, type SiteConfig } from './schema.ts';
 const config: SiteConfig = {
   deployment: {
     // GO-LIVE SWITCH. true => every page noindex + robots.txt disallows all.
-    // Flip to false only at launch (see README -> "Going live").
-    isPreview: true,
+    // Flipped to false at launch (30 Nov 2026): the site is live + indexable on
+    // beholdnomold.com (hosted on Inflowave from this repo).
+    isPreview: false,
     previewUrl: 'https://volt-template-3.volltsagency.workers.dev',
   },
 
@@ -82,14 +83,12 @@ const config: SiteConfig = {
       'Wareham',
     ],
     hours: [
-      { days: 'Monday to Friday', hours: '9:00 AM to 5:00 PM' },
-      { days: 'Saturday', hours: 'By appointment' },
+      { days: 'Monday to Friday', hours: '8:00 AM to 6:00 PM' },
+      { days: 'Saturday', hours: '8:00 AM to 5:00 PM' },
       { days: 'Sunday', hours: 'Closed' },
     ],
     emergencyNote: 'Same-day service available for urgent situations.',
-    // TODO(client): confirm full weekly hours (the site only shows 9-5). Address
-    // now follows the Google Business Profile (14 Buzzards Bay Ave, Bourne).
-    unverifiedNote: 'Weekly hours to be confirmed with the client before launch.',
+    // Hours confirmed from the Google Business Profile (30 Nov 2026).
   },
 
   /* -- Social --------------------------------------------------------------- */
@@ -719,7 +718,7 @@ const config: SiteConfig = {
 
   /* -- Privacy -------------------------------------------------------------- */
   privacy: {
-    lastUpdated: '24 November 2026',
+    lastUpdated: '30 November 2026',
     entity: 'Behold No Mold',
     contactEmail: 'beholdnomold@gmail.com',
   },
