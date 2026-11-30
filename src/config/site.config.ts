@@ -629,14 +629,6 @@ const config: SiteConfig = {
     ],
   },
 
-  /* -- Offer ---------------------------------------------------------------- */
-  offer: {
-    enabled: true,
-    badge: 'New customers',
-    text: 'Get 10% off your first mold removal service.',
-    finePrint: 'Mention this offer when you request your assessment. Cannot be combined with other discounts.',
-  },
-
   /* -- Contact section / final CTA (phone-first, no form) ------------------- */
   contactSection: {
     eyebrow: 'Get in touch',
@@ -1264,11 +1256,6 @@ const config: SiteConfig = {
         question: 'Is the assessment really free?',
         answer:
           'Yes. We come out, inspect the problem, find the source, and give you a clear quote at no cost and with no pressure to book the work with us.',
-      },
-      {
-        question: 'Do you offer any discounts?',
-        answer:
-          'New customers get 10 percent off their first mold removal service. Just mention the offer when you request your assessment.',
       },
       {
         question: 'Will the cheapest quote save me money?',

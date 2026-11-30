@@ -25,7 +25,7 @@ const { contactSection, contact, offer } = site;
         <p class="lead mt-5 max-w-lg">{contactSection.body}</p>
 
         {
-          offer.enabled && (
+          offer?.enabled && (
             <div class="mt-7 flex items-start gap-3 border border-brand-accent/40 bg-brand-accent/10 p-4">
               <Icon name="tag" size={22} class="mt-0.5 shrink-0 text-brand-accent" />
               <div>

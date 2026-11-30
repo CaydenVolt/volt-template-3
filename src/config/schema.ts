@@ -427,7 +427,7 @@ export const SiteConfigSchema = z.object({
     subheading: z.string().optional(),
     items: z.array(faqItem).min(1),
   }),
-  offer,
+  offer: offer.optional(),
   contactSection,
   analytics,
   seo,
