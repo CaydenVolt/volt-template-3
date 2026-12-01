@@ -1,11 +1,12 @@
 ---
 /**
- * Brand logo: an inline-SVG mark (a house with clean-air flow lines, echoing the
- * client's current logo) plus the wordmark. No image file needed, so it stays
- * crisp at any size and recolours with the theme.
+ * Brand logo: the client's real logo mark (their GBP logo, with the white
+ * background removed so the colourful house + air-flow waves sit cleanly on the
+ * dark theme) plus the wordmark in the site's own type.
  *
- * The house outline uses `currentColor` (set by the parent's text colour); the
- * air-flow lines use the brand accent. Pass `showText={false}` for the mark only.
+ * The mark lives at /public/logo-mark.png. The wordmark text comes from the
+ * config (company.name + logo.subtitle) so it stays crisp and theme-coloured.
+ * Pass `showText={false}` for the mark only.
  */
 import site from '../config/site.config.ts';
 
@@ -17,48 +18,23 @@ export interface Props {
 
 const { size = 40, showText = true, class: className = '' } = Astro.props;
 const { company, logo } = site;
+
+// Natural size of public/logo-mark.png (533 x 456) -> keep the aspect ratio.
+const markW = Math.round((size * 533) / 456);
 ---
 
 <span class={`inline-flex items-center gap-2.5 ${className}`} aria-label={logo.alt}>
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 40 40"
-    fill="none"
+  <img
+    src="/logo-mark.png"
+    alt=""
     aria-hidden="true"
+    width={markW}
+    height={size}
+    style={`height:${size}px;width:auto`}
     class="shrink-0"
-  >
-    <!-- house -->
-    <path
-      d="M6 19.5 L20 7.5 L34 19.5"
-      stroke="currentColor"
-      stroke-width="2.4"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M10 17.5 V31.5 H30 V17.5"
-      stroke="currentColor"
-      stroke-width="2.4"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <!-- clean-air flow lines -->
-    <path
-      d="M14 22.5 q3 -2.6 6 0 t6 0"
-      stroke="var(--color-brand-accent)"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      fill="none"
-    />
-    <path
-      d="M14 27 q3 -2.6 6 0 t6 0"
-      stroke="var(--color-brand-accent)"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      fill="none"
-    />
-  </svg>
+    loading="eager"
+    decoding="async"
+  />
 
   {
     showText && (
